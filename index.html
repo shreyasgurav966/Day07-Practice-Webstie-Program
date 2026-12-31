@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Products</title>
+
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #d3d5d7;
+        }
+
+        /* Navbar */
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Products Heading */
+        .product-heading {
+            text-align: center;
+            margin: 25px 0;
+            font-weight: bold;
+        }
+
+        /* Table Header */
+        .table thead th {
+            background-color: #f3e97f;
+            color: #222;
+            text-align: center;
+        }
+
+        .table tbody td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .product-form {
+            background-color: rgb(200, 159, 159);
+            padding: 20px;
+            border-radius: 8px;a
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="#">
+                <img src="https://content.jdmagicbox.com/v2/comp/noida/z7/011pxx11.xx11.150526130656.e6z7/catalogue/only-store-the-great-india-place--noida-sector-38-noida-readymade-garment-retailers-lc6qn9.jpg" alt="Clothing">
+                Clothing
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavbar">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Products</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+
+        <!-- Products Heading -->
+        <h1 class="product-heading">Products</h1>
+
+        <!-- Product Form -->
+        <div class="product-form">
+
+            <div class="row mt-2">
+
+                <div class="col-lg-6">
+                    <label>Name</label>
+                    <input type="text" id="name"
+                        placeholder="Enter name"
+                        class="form-control">
+                </div>
+
+                <div class="col-lg-6">
+                    <label>Category</label>
+
+                    <select class="form-control" id="category">
+                        <option value="">Select Category</option>
+                        <option value="T-Shirt">T-Shirt</option>
+                        <option value="Formal Shirt">Formal Shirt</option>
+                        <option value="Jeans">Jeans</option>
+                        <option value="Jacket">Jacket</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-lg-12">
+                    <label>Image Path</label>
+                    <input type="text" id="imagepath"
+                        placeholder="Enter image path"
+                        class="form-control">
+                </div>
+            </div>
+
+            <div class="row mt-3">
+
+                <div class="col-lg-6">
+                    <label>MRP</label>
+                    <input type="number" id="mrp"
+                        placeholder="Enter MRP"
+                        class="form-control">
+                </div>
+
+                <div class="col-lg-6">
+                    <label>Price</label>
+                    <input type="number" id="price"
+                        placeholder="Enter Price"
+                        class="form-control">
+                </div>
+
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-lg-12">
+                    <button onclick="save()" class="btn btn-primary">
+                        Save
+                    </button>
+
+                    <button onclick="clearForm()" class="btn btn-secondary">
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Products Table -->
+        <div class="row mt-4">
+
+            <div class="col-lg-12">
+
+                <table class="table table-bordered table-hover table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Image</th>
+                            <th>MRP</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbodyProducts">
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function save() {
+
+            let name = document.getElementById("name").value.trim();
+            let category = document.getElementById("category").value;
+            let imagepath = document.getElementById("imagepath").value.trim();
+            let mrp = document.getElementById("mrp").value.trim();
+            let price = document.getElementById("price").value.trim();
+
+            if (name == "") {
+                alert("Please enter name");
+                return;
+            }
+
+            if (category == "") {
+                alert("Please select category");
+                return;
+            }
+
+            if (imagepath == "") {
+                alert("Please enter image path");
+                return;
+            }
+
+            if (mrp == "" || price == "") {
+                alert("Please enter MRP and Price");
+                return;
+            }
+
+            let product = {
+                name: name,
+                category: category,
+                imagepath: imagepath,
+                mrp: mrp,
+                price: price
+            };
+
+            let products = JSON.parse(localStorage.getItem("products")) || [];
+
+            products.push(product);
+
+            localStorage.setItem("products", JSON.stringify(products));
+
+            list();
+            clearForm();
+        }
+
+
+        function list() {
+
+            let products = JSON.parse(localStorage.getItem("products")) || [];
+
+            let tbody = document.getElementById("tbodyProducts");
+
+            tbody.innerHTML = "";
+
+            let count = 1;
+
+            products.forEach(product => {
+
+                let tr = document.createElement("tr");
+
+                tr.innerHTML = `
+                    <td>${count}</td>
+                    <td>${product.name}</td>
+                    <td>${product.category}</td>
+                    <td>
+                        <img src="${product.imagepath}" width="100"
+                            alt="Product Image">
+                    </td>
+                    <td>${product.mrp}</td>
+                    <td>${product.price}</td>
+                `;
+
+                tbody.appendChild(tr);
+
+                count++;
+
+            });
+        }
+
+
+        function clearForm() {
+
+            document.getElementById("name").value = "";
+            document.getElementById("category").value = "";
+            document.getElementById("imagepath").value = "";
+            document.getElementById("mrp").value = "";
+            document.getElementById("price").value = "";
+
+        }
+
+
+        list();
+
+    </script>
+
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
